@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABIR AHMED 007 - SIGNAL PRO</title>
+<style>
+body{background:#080d18;color:white;font-family:Arial;margin:0;padding:20px}
+.container{max-width:800px;margin:auto}
+h1{color:#00e5a0;text-align:center}
+.card{background:#151f30;padding:20px;border-radius:14px;margin:15px 0}
+button{padding:12px 22px;border:0;border-radius:8px;margin:5px;font-weight:bold;cursor:pointer}
+.call{background:#00c987}.put{background:#ff5268}
+.signal{border-bottom:1px solid #334;padding:12px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>ABIR AHMED 007</h1>
+<h2 style="text-align:center">SIGNAL PRO DASHBOARD</h2>
+<div class="card">
+<h3>Trading Signal Dashboard</h3>
+<p>Manual Signal Publishing System</p>
+<button class="call" onclick="addSignal('CALL')">CALL</button>
+<button class="put" onclick="addSignal('PUT')">PUT</button>
+</div>
+<div class="card">
+<h3>Signal History</h3>
+<div id="history">No signals yet.</div>
+</div>
+</div>
+<script>
+function addSignal(type){
+const history=document.getElementById('history');
+if(history.innerText==='No signals yet.')history.innerHTML='';
+const item=document.createElement('div');
+item.className='signal';
+item.innerText=type+' — '+new Date().toLocaleString();
+history.prepend(item);
+}
+</script>
+</body>
+</html>
